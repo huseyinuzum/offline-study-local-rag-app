@@ -1,4 +1,5 @@
 import sqlite3
+import os
 import numpy as np
 from src.config import DB_PATH
 
@@ -8,6 +9,8 @@ def get_connection():
 
 def init_db():
     """Tabloları oluşturur. (Yoksa)"""
+    # data/ klasörünün var olduğundan emin ol
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = get_connection()
     cursor = conn.cursor()
     
